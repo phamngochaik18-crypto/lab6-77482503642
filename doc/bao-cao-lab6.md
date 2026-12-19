@@ -37,15 +37,28 @@ Ho ten: Pham Ngoc Hai  MSSV: 77482503642
 | Hold worst slack (ns) | 0.1033 |
 | So vi pham setup / hold | 0 / 0 |
 
-Thu chu ky ngan (CLOCK_PERIOD = .... ns):
+Thu chu ky ngan (CLOCK_PERIOD = ..3.. ns):
 
 | Chi so | Gia tri |
 |---|---|
-| Setup worst slack (ns) | Chua chay |
-| So vi pham setup | Chua chay |
-| Goc PVT xau nhat (setup) | Chua chay |
+| Setup worst slack (ns) | -2.7164 |
+| So vi pham setup | 256(Overall) |
+| Goc PVT xau nhat (setup) | max_ss_100C_1v60 |
 
 - Tan so toi da uoc luong (MHz): 148.9
+So sanh hai chu ky clock:
+
+| Chi so | 20 ns | 3 ns |
+|---|---:|---:|
+| So cell | 735 | 840 |
+| Dien tich cell (um^2) | 5793.06 | 7100.56 |
+| Setup worst slack (ns) | 13.283 | -2.7164 |
+
+Nhan xet:
+Khi giam chu ky clock xuong 3 ns, so cell tang 105
+va dien tich cell tang 1307.50 um^2.
+Setup slack am cho thay mach chua dat yeu cau timing 3 ns.
+Cau hinh nop bai da duoc tra ve 20 ns.
 ## Buoc 5 - Layout
 
 - Kich thuoc die (um x um): 113.935 x 124.655
