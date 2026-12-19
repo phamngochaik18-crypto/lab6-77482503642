@@ -5,46 +5,60 @@ Ho ten: Pham Ngoc Hai  MSSV: 77482503642
 ## Buoc 1 - Tong hop nhanh bang Yosys
 
 - Thong bao loi/canh bao cua Yosys truoc khi sua:
-- Dong RTL sai va cach sua:
-- Vi sao smoke test va tb_mul16 van PASS voi ban loi:
-- Sau khi sua - tong so cell (Number of cells):
-- Sau khi sua - so flip-flop ($_DFF_...) / so latch ($_DLATCH_...):
+  ERROR: Latch inferred for signal `\mul16.\tong' from always_comb process.
 
+- Dong RTL sai va cach sua:
+  Dong sai: if (mplier[0]) tong = acc + mcand;
+  Cach sua: tong = acc + mcand;
+  Bo dieu kien de tong luon duoc gan gia tri, tranh sinh latch.
+
+- Vi sao smoke test va tb_mul16 van PASS voi ban loi:
+  acc chi su dung tong khi mplier[0] = 1.
+  Khi do tong da duoc gan gia tri dung nen ket qua mo phong van dung.
+
+- Sau khi sua - tong so cell (Number of cells): 364
+
+- Sau khi sua - so flip-flop / so latch:
+  Flip-flop: 87
+  Latch: 0
 ## Buoc 3 - Chay flow
 
-- Ten thu muc run:
-- Thoi gian chay (phut):
-- Flow ket thuc voi dong nao:
-
+- Ten thu muc run: RUN_2026-12-19_09-03-19
+- Thoi gian chay (phut): 0.92 phut (55.27 giay)
+- Flow ket thuc voi dong nao: Flow complete.
 ## Buoc 4 - Tong hop va timing (CLOCK_PERIOD = 20 ns)
 
 | Chi so | Gia tri |
 |---|---|
-| So cell (instance count) | |
-| Dien tich cell (um^2) | |
-| Dien tich die (um^2) | |
-| Setup worst slack (ns) | |
-| Hold worst slack (ns) | |
-| So vi pham setup / hold | |
+| So cell (instance count) | 735 |
+| Dien tich cell (um^2) | 5793.06 |
+| Dien tich die (um^2) | 14202.6 |
+| Setup worst slack (ns) | 13.283 |
+| Hold worst slack (ns) | 0.1033 |
+| So vi pham setup / hold | 0 / 0 |
 
 Thu chu ky ngan (CLOCK_PERIOD = .... ns):
 
 | Chi so | Gia tri |
 |---|---|
-| Setup worst slack (ns) | |
-| So vi pham setup | |
-| Goc PVT xau nhat (setup) | |
+| Setup worst slack (ns) | Chua chay |
+| So vi pham setup | Chua chay |
+| Goc PVT xau nhat (setup) | Chua chay |
 
-- Tan so toi da uoc luong (MHz):
-
+- Tan so toi da uoc luong (MHz): 148.9
 ## Buoc 5 - Layout
 
-- Kich thuoc die (um x um):
-- Mo ta ngan: cell dat o dau, duong nguon, cay clock:
+- Kich thuoc die (um x um): 113.935 x 124.655
 
+- Mo ta ngan:
+  Cac cong I/O duoc bo tri doc bien die.
+  Cac standard cell duoc dat thanh hang trong vung loi.
+  Cac lop kim loai duoc su dung de ket noi tin hieu
+  va cap nguon cho cac cell.
+  Mang clock duoc tao de phan phoi clk den cac flip-flop.
 ## Buoc 6 - DRC va LVS
 
-- So loi DRC Magic:
-- So loi DRC KLayout:
-- Dong ket luan cua Netgen LVS:
-- So vi pham antenna:
+- So loi DRC Magic:0
+- So loi DRC KLayout:0
+- Dong ket luan cua Netgen LVS:Circuits match uniquely
+- So vi pham antenna:0
